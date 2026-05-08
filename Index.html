@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>استبيان السوق — Profect Investments</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --navy-mid: #112240;
+    --navy-light: #1a3a6b;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-pale: #f5e9c8;
+    --white: #ffffff;
+    --gray-light: #f4f6fa;
+    --gray-mid: #e2e8f0;
+    --gray-text: #64748b;
+    --success: #10b981;
+    --text-main: #1e293b;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--navy);
+    min-height: 100vh;
+    direction: rtl;
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* Background Pattern */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: 
+      radial-gradient(ellipse at 20% 20%, rgba(201,168,76,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, rgba(26,58,107,0.4) 0%, transparent 50%),
+      linear-gradient(135deg, #0a1628 0%, #112240 50%, #0d1f3c 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 48px;
+    animation: fadeDown 0.8s ease;
+  }
+
+  .logo-area {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 32px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.25);
+    padding: 12px 24px;
+    border-radius: 50px;
+  }
+
+  .logo-dot {
+    width: 10px;
+    height: 10px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  .logo-text {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .header h1 {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1.3;
+    margin-bottom: 12px;
+  }
+
+  .header h1 span {
+    color: var(--gold);
+  }
+
+  .header p {
+    font-size: 15px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.7;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .divider {
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    margin: 20px auto;
+  }
+
+  /* Progress Bar */
+  .progress-area {
+    margin-bottom: 36px;
+    animation: fadeUp 0.6s ease 0.2s both;
+  }
+
+  .progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+
+  .progress-label {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    font-weight: 500;
+  }
+
+  .progress-count {
+    font-size: 13px;
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  .progress-bar {
+    height: 4px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    border-radius: 10px;
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    width: 0%;
+  }
+
+  /* Question Cards */
+  .question-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px;
+    padding: 32px;
+    margin-bottom: 20px;
+    animation: fadeUp 0.6s ease both;
+    transition: border-color 0.3s ease;
+    backdrop-filter: blur(10px);
+  }
+
+  .question-card:hover {
+    border-color: rgba(201,168,76,0.2);
+  }
+
+  .question-card:nth-child(1) { animation-delay: 0.1s; }
+  .question-card:nth-child(2) { animation-delay: 0.2s; }
+  .question-card:nth-child(3) { animation-delay: 0.3s; }
+  .question-card:nth-child(4) { animation-delay: 0.4s; }
+  .question-card:nth-child(5) { animation-delay: 0.5s; }
+  .question-card:nth-child(6) { animation-delay: 0.6s; }
+
+  .question-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    border-radius: 50%;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 16px;
+    font-family: 'Tajawal', sans-serif;
+  }
+
+  .question-text {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.6;
+    margin-bottom: 6px;
+  }
+
+  .question-sub {
+    font-size: 13px;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 24px;
+    line-height: 1.5;
+  }
+
+  /* Options */
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .option {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    background: rgba(255,255,255,0.03);
+    border: 1.5px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    user-select: none;
+  }
+
+  .option:hover {
+    background: rgba(201,168,76,0.06);
+    border-color: rgba(201,168,76,0.3);
+  }
+
+  .option.selected {
+    background: rgba(201,168,76,0.1);
+    border-color: var(--gold);
+  }
+
+  .option-indicator {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.2);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s ease;
+  }
+
+  .option.selected .option-indicator {
+    background: var(--gold);
+    border-color: var(--gold);
+  }
+
+  .option.selected .option-indicator::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: var(--navy);
+    border-radius: 50%;
+  }
+
+  /* Checkbox style */
+  .option.checkbox .option-indicator {
+    border-radius: 6px;
+  }
+
+  .option.checkbox.selected .option-indicator::after {
+    content: '✓';
+    font-size: 11px;
+    font-weight: 800;
+    border-radius: 0;
+    background: transparent;
+    color: var(--navy);
+    width: auto;
+    height: auto;
+  }
+
+  .option-label {
+    font-size: 15px;
+    color: rgba(255,255,255,0.8);
+    font-weight: 500;
+    transition: color 0.25s ease;
+    flex: 1;
+  }
+
+  .option.selected .option-label {
+    color: var(--white);
+  }
+
+  /* Text Input */
+  .text-input {
+    width: 100%;
+    background: rgba(255,255,255,0.04);
+    border: 1.5px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 15px;
+    color: var(--white);
+    resize: vertical;
+    min-height: 80px;
+    transition: border-color 0.3s ease;
+    direction: rtl;
+  }
+
+  .text-input::placeholder { color: rgba(255,255,255,0.25); }
+  .text-input:focus {
+    outline: none;
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.05);
+  }
+
+  /* Conditional reveal */
+  .conditional {
+    margin-top: 12px;
+    display: none;
+    animation: fadeUp 0.3s ease;
+  }
+
+  .conditional.visible { display: block; }
+
+  .conditional-label {
+    font-size: 13px;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  /* Star Rating */
+  .stars {
+    display: flex;
+    gap: 8px;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+  }
+
+  .star {
+    font-size: 32px;
+    cursor: pointer;
+    color: rgba(255,255,255,0.15);
+    transition: all 0.2s ease;
+    user-select: none;
+  }
+
+  .star:hover,
+  .star.active { color: var(--gold); transform: scale(1.1); }
+
+  /* Volume options grid */
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  /* Submit Button */
+  .submit-area {
+    margin-top: 36px;
+    text-align: center;
+    animation: fadeUp 0.6s ease 0.7s both;
+  }
+
+  .submit-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--navy);
+    border: none;
+    padding: 18px 48px;
+    border-radius: 50px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 32px rgba(201,168,76,0.3);
+  }
+
+  .submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(201,168,76,0.4);
+  }
+
+  .submit-btn:active { transform: translateY(0); }
+
+  .submit-btn svg { width: 20px; height: 20px; }
+
+  .submit-note {
+    margin-top: 16px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.35);
+  }
+
+  /* Success Screen */
+  .success-screen {
+    display: none;
+    text-align: center;
+    padding: 60px 20px;
+    animation: fadeUp 0.6s ease;
+  }
+
+  .success-screen.visible { display: block; }
+
+  .success-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+    font-size: 36px;
+  }
+
+  .success-screen h2 {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+
+  .success-screen p {
+    font-size: 15px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.7;
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .footer-logo {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+
+  .footer-sub {
+    font-size: 12px;
+    color: rgba(255,255,255,0.25);
+  }
+
+  /* Animations */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(0.85); }
+  }
+
+  /* Mobile */
+  @media (max-width: 480px) {
+    .header h1 { font-size: 26px; }
+    .question-card { padding: 24px 20px; }
+    .options-grid { grid-template-columns: 1fr; }
+    .submit-btn { width: 100%; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="logo-area">
+      <div class="logo-dot"></div>
+      <div class="logo-text">Profect Investments</div>
+    </div>
+    <h1>استبيان <span>السوق الدوائي</span></h1>
+    <div class="divider"></div>
+    <p>رأيكم يساعدنا نخدمكم أحسن — مش أكتر من دقيقتين من وقتكم الكريم</p>
+  </div>
+
+  <!-- Progress -->
+  <div class="progress-area">
+    <div class="progress-header">
+      <span class="progress-label">تقدم الاستبيان</span>
+      <span class="progress-count" id="progressCount">0 / 6</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <!-- Form -->
+  <div id="surveyForm">
+
+    <!-- Q1 -->
+    <div class="question-card">
+      <div class="question-number">١</div>
+      <div class="question-text">إيه أكبر تحدي في الـ Sourcing بتاعكم دلوقتي؟</div>
+      <div class="question-sub">اختار الأقرب لواقعكم</div>
+      <div class="options" data-question="q1" data-type="single">
+        <div class="option" data-value="availability">
+          <div class="option-indicator"></div>
+          <div class="option-label">توافر المواد وانتظام الـ Supply</div>
+        </div>
+        <div class="option" data-value="pricing">
+          <div class="option-indicator"></div>
+          <div class="option-label">الأسعار والـ Pricing</div>
+        </div>
+        <div class="option" data-value="quality">
+          <div class="option-indicator"></div>
+          <div class="option-label">الجودة والـ Documentation والـ Regulatory</div>
+        </div>
+        <div class="option" data-value="delivery">
+          <div class="option-indicator"></div>
+          <div class="option-label">التأخير في الشحن والـ Lead Time</div>
+        </div>
+        <div class="option" data-value="other">
+          <div class="option-indicator"></div>
+          <div class="option-label">غير كده</div>
+        </div>
+      </div>
+      <div class="conditional" id="q1-other">
+        <div class="conditional-label">وضح أكتر:</div>
+        <textarea class="text-input" placeholder="اكتب هنا..." data-field="q1_other"></textarea>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="question-card">
+      <div class="question-number">٢</div>
+      <div class="question-text">فيه مواد أو خدمات محتاجينها وصعب تلاقوها بشكل مستمر أو بسعر مناسب؟</div>
+      <div class="question-sub">الإجابة دي مهمة جداً ليها</div>
+      <div class="options" data-question="q2" data-type="single">
+        <div class="option" data-value="yes">
+          <div class="option-indicator"></div>
+          <div class="option-label">آه، فيه</div>
+        </div>
+        <div class="option" data-value="no">
+          <div class="option-indicator"></div>
+          <div class="option-label">لأ، مش دلوقتي</div>
+        </div>
+      </div>
+      <div class="conditional" id="q2-yes">
+        <div class="conditional-label">إيه هي بالظبط؟</div>
+        <textarea class="text-input" placeholder="اسم المادة أو الخدمة..." data-field="q2_material"></textarea>
+      </div>
+    </div>
+
+    <!-- Q2b -->
+    <div class="question-card">
+      <div class="question-number">٣</div>
+      <div class="question-text">لو لاقيتوا المادة دي بشكل مستمر وبسعر مناسب — حجم احتياجكم منها سنوياً تقريباً؟</div>
+      <div class="question-sub">تقدير تقريبي يكفي</div>
+      <div class="options options-grid" data-question="q3" data-type="single">
+        <div class="option" data-value="under100k">
+          <div class="option-indicator"></div>
+          <div class="option-label">أقل من 100k جنيه</div>
+        </div>
+        <div class="option" data-value="100k-500k">
+          <div class="option-indicator"></div>
+          <div class="option-label">100k — 500k جنيه</div>
+        </div>
+        <div class="option" data-value="500k-1m">
+          <div class="option-indicator"></div>
+          <div class="option-label">500k — 1M جنيه</div>
+        </div>
+        <div class="option" data-value="over1m">
+          <div class="option-indicator"></div>
+          <div class="option-label">أكتر من 1M جنيه</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q2c -->
+    <div class="question-card">
+      <div class="question-number">٤</div>
+      <div class="question-text">ليه لحد دلوقتي مش اشتغلتوا مع مورد تاني فيها؟</div>
+      <div class="question-sub">ممكن تختار أكتر من إجابة</div>
+      <div class="options" data-question="q4" data-type="multi">
+        <div class="option checkbox" data-value="no_supplier">
+          <div class="option-indicator"></div>
+          <div class="option-label">مش لاقيين مورد موثوق</div>
+        </div>
+        <div class="option checkbox" data-value="high_price">
+          <div class="option-indicator"></div>
+          <div class="option-label">الأسعار عالية جداً</div>
+        </div>
+        <div class="option checkbox" data-value="regulatory">
+          <div class="option-indicator"></div>
+          <div class="option-label">مشاكل في الـ Documentation والـ Regulatory</div>
+        </div>
+        <div class="option checkbox" data-value="dont_know">
+          <div class="option-indicator"></div>
+          <div class="option-label">مش عارفين المورد المناسب</div>
+        </div>
+        <div class="option checkbox" data-value="other4">
+          <div class="option-indicator"></div>
+          <div class="option-label">غير كده</div>
+        </div>
+      </div>
+      <div class="conditional" id="q4-other">
+        <div class="conditional-label">وضح أكتر:</div>
+        <textarea class="text-input" placeholder="اكتب هنا..." data-field="q4_other"></textarea>
+      </div>
+    </div>
+
+    <!-- Q3 - Services used -->
+    <div class="question-card">
+      <div class="question-number">٥</div>
+      <div class="question-text">خدمة Profect اللي بتستخدموها أكتر؟</div>
+      <div class="question-sub">ممكن تختار أكتر من إجابة</div>
+      <div class="options" data-question="q5" data-type="multi">
+        <div class="option checkbox" data-value="apis">
+          <div class="option-indicator"></div>
+          <div class="option-label">Active Pharmaceutical Ingredients (APIs)</div>
+        </div>
+        <div class="option checkbox" data-value="reference">
+          <div class="option-indicator"></div>
+          <div class="option-label">Reference Standards للأبحاث والـ Bioequivalence</div>
+        </div>
+        <div class="option checkbox" data-value="excipients">
+          <div class="option-indicator"></div>
+          <div class="option-label">Excipients والمواد المساعدة</div>
+        </div>
+        <div class="option checkbox" data-value="other5">
+          <div class="option-indicator"></div>
+          <div class="option-label">غيرهم</div>
+        </div>
+      </div>
+      <div class="conditional" id="q5-other">
+        <div class="conditional-label">إيه هي؟</div>
+        <textarea class="text-input" placeholder="اكتب هنا..." data-field="q5_other"></textarea>
+      </div>
+    </div>
+
+    <!-- Q4 - Improvement -->
+    <div class="question-card">
+      <div class="question-number">٦</div>
+      <div class="question-text">لو في حاجة واحدة تتحسن في تعاملنا — إيه هي؟</div>
+      <div class="question-sub">رأيكم الصريح هو اللي بيخلينا نتحسن</div>
+      <textarea class="text-input" style="min-height: 100px;" placeholder="اكتب رأيكم بحرية..." data-field="improvement"></textarea>
+
+      <div style="margin-top: 24px;">
+        <div class="question-text" style="font-size: 15px; margin-bottom: 16px;">تقييمكم لـ Profect بشكل عام</div>
+        <div class="stars" id="starRating">
+          <span class="star" data-value="5">★</span>
+          <span class="star" data-value="4">★</span>
+          <span class="star" data-value="3">★</span>
+          <span class="star" data-value="2">★</span>
+          <span class="star" data-value="1">★</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Submit -->
+    <div class="submit-area">
+      <button class="submit-btn" onclick="submitSurvey()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/>
+        </svg>
+        إرسال الاستبيان
+      </button>
+      <div class="submit-note">إجاباتكم سرية وهتوصل لإدارة Profect فقط</div>
+    </div>
+
+  </div>
+
+  <!-- Success -->
+  <div class="success-screen" id="successScreen">
+    <div class="success-icon">✓</div>
+    <h2>شكراً جزيلاً! 🙏</h2>
+    <p>إجاباتكم وصلت بنجاح<br>وهتساعدنا نقدم خدمة أحسن ليكم</p>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="footer-logo">PROFECT INVESTMENTS</div>
+    <div class="footer-sub">Pharmaceutical APIs & Reference Standards</div>
+  </div>
+
+</div>
+
+<script>
+  const answers = {};
+  let completedQuestions = new Set();
+  const totalQuestions = 6;
+
+  // Option click handler
+  document.querySelectorAll('.options').forEach(group => {
+    const type = group.dataset.type;
+    const question = group.dataset.question;
+
+    group.querySelectorAll('.option').forEach(option => {
+      option.addEventListener('click', () => {
+        const value = option.dataset.value;
+
+        if (type === 'single') {
+          group.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+          option.classList.add('selected');
+          answers[question] = value;
+        } else {
+          option.classList.toggle('selected');
+          if (!answers[question]) answers[question] = [];
+          if (option.classList.contains('selected')) {
+            if (!answers[question].includes(value)) answers[question].push(value);
+          } else {
+            answers[question] = answers[question].filter(v => v !== value);
+          }
+        }
+
+        // Conditional reveals
+        if (question === 'q1') {
+          const cond = document.getElementById('q1-other');
+          cond.classList.toggle('visible', value === 'other');
+        }
+        if (question === 'q2') {
+          const cond = document.getElementById('q2-yes');
+          cond.classList.toggle('visible', value === 'yes');
+        }
+        if (question === 'q4') {
+          const selected = answers['q4'] || [];
+          document.getElementById('q4-other').classList.toggle('visible', selected.includes('other4'));
+        }
+        if (question === 'q5') {
+          const selected = answers['q5'] || [];
+          document.getElementById('q5-other').classList.toggle('visible', selected.includes('other5'));
+        }
+
+        completedQuestions.add(question);
+        updateProgress();
+      });
+    });
+  });
+
+  // Text inputs
+  document.querySelectorAll('.text-input').forEach(input => {
+    input.addEventListener('input', () => {
+      const field = input.dataset.field;
+      if (field) {
+        answers[field] = input.value;
+        if (input.value.trim()) {
+          completedQuestions.add('text_' + field);
+          updateProgress();
+        }
+      }
+    });
+  });
+
+  // Star rating
+  const stars = document.querySelectorAll('.star');
+  let selectedRating = 0;
+
+  stars.forEach(star => {
+    star.addEventListener('mouseover', () => {
+      const val = parseInt(star.dataset.value);
+      stars.forEach(s => s.classList.toggle('active', parseInt(s.dataset.value) <= val));
+    });
+
+    star.addEventListener('mouseleave', () => {
+      stars.forEach(s => s.classList.toggle('active', parseInt(s.dataset.value) <= selectedRating));
+    });
+
+    star.addEventListener('click', () => {
+      selectedRating = parseInt(star.dataset.value);
+      answers['rating'] = selectedRating;
+      completedQuestions.add('rating');
+      updateProgress();
+    });
+  });
+
+  function updateProgress() {
+    // Count answered main questions
+    let count = 0;
+    if (answers['q1']) count++;
+    if (answers['q2']) count++;
+    if (answers['q3']) count++;
+    if (answers['q4'] && answers['q4'].length > 0) count++;
+    if (answers['q5'] && answers['q5'].length > 0) count++;
+    if (answers['rating']) count++;
+
+    const pct = Math.round((count / totalQuestions) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressCount').textContent = count + ' / ' + totalQuestions;
+  }
+
+  function submitSurvey() {
+    // Simple validation
+    const hasAnswers = answers['q1'] || answers['q2'] || answers['q5'];
+    if (!hasAnswers) {
+      alert('من فضلك أجب على الأسئلة أولاً');
+      return;
+    }
+
+    console.log('Survey answers:', JSON.stringify(answers, null, 2));
+
+    document.getElementById('surveyForm').style.display = 'none';
+    document.getElementById('successScreen').classList.add('visible');
+    document.getElementById('progressFill').style.width = '100%';
+    document.getElementById('progressCount').textContent = '6 / 6';
+  }
+</script>
+</body>
+</html>
