@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRM — تعبئة الألومنيوم</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:#0a1628;--navy-mid:#112240;--navy-light:#1a3a6b;
+  --gold:#c9a84c;--gold-light:#e8c97a;--gold-pale:#f5e9c8;
+  --white:#ffffff;--gray-light:#f4f6fa;--gray-mid:#e2e8f0;
+  --gray-text:#64748b;--success:#10b981;--danger:#ef4444;
+  --warning:#f59e0b;--info:#3b82f6;--text-main:#1e293b;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Cairo',sans-serif;background:var(--navy);min-height:100vh;direction:rtl;color:var(--white);overflow-x:hidden;}
+body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background:radial-gradient(ellipse at 20% 20%,rgba(201,168,76,.08) 0%,transparent 50%),radial-gradient(ellipse at 80% 80%,rgba(26,58,107,.4) 0%,transparent 50%),linear-gradient(135deg,#0a1628 0%,#112240 50%,#0d1f3c 100%);pointer-events:none;z-index:0;}
+
+/* ===== LAYOUT ===== */
+.app{display:flex;min-height:100vh;position:relative;z-index:1;}
+.sidebar{width:260px;background:rgba(255,255,255,.03);border-left:1px solid rgba(255,255,255,.07);display:flex;flex-direction:column;flex-shrink:0;transition:width .3s;}
+.sidebar-header{padding:24px 20px;border-bottom:1px solid rgba(255,255,255,.07);}
+.sidebar-logo{font-family:'Tajawal',sans-serif;font-size:14px;font-weight:800;color:var(--gold);letter-spacing:1px;}
+.sidebar-sub{font-size:11px;color:rgba(255,255,255,.35);margin-top:2px;}
+.sidebar-user{padding:16px 20px;border-bottom:1px solid rgba(255,255,255,.07);display:flex;align-items:center;gap:12px;}
+.avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-light));display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--navy);font-size:14px;flex-shrink:0;}
+.user-info{flex:1;min-width:0;}
+.user-name{font-size:13px;font-weight:700;color:var(--white);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.user-role{font-size:11px;color:var(--gold);}
+.nav{flex:1;padding:12px 0;overflow-y:auto;}
+.nav-section{padding:8px 20px 4px;font-size:10px;font-weight:700;color:rgba(255,255,255,.3);letter-spacing:1.5px;text-transform:uppercase;}
+.nav-item{display:flex;align-items:center;gap:12px;padding:11px 20px;cursor:pointer;transition:all .2s;color:rgba(255,255,255,.6);font-size:14px;font-weight:500;border-right:3px solid transparent;}
+.nav-item:hover{background:rgba(201,168,76,.06);color:var(--white);}
+.nav-item.active{background:rgba(201,168,76,.1);color:var(--gold);border-right-color:var(--gold);}
+.nav-item svg{width:18px;height:18px;flex-shrink:0;}
+.nav-logout{padding:16px 20px;border-top:1px solid rgba(255,255,255,.07);}
+.btn-logout{display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:10px;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.2);color:#ef4444;cursor:pointer;font-family:'Cairo',sans-serif;font-size:13px;font-weight:600;width:100%;transition:all .2s;}
+.btn-logout:hover{background:rgba(239,68,68,.2);}
+.main{flex:1;display:flex;flex-direction:column;min-width:0;}
+.topbar{padding:16px 28px;border-bottom:1px solid rgba(255,255,255,.07);display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.02);}
+.page-title{font-family:'Tajawal',sans-serif;font-size:20px;font-weight:800;color:var(--white);}
+.page-sub{font-size:12px;color:rgba(255,255,255,.4);margin-top:2px;}
+.content{flex:1;padding:28px;overflow-y:auto;}
+
+/* ===== LOGIN ===== */
+.login-wrap{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px;position:relative;z-index:1;}
+.login-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:24px;padding:48px 40px;width:100%;max-width:420px;backdrop-filter:blur(12px);}
+.login-logo{text-align:center;margin-bottom:32px;}
+.login-logo h1{font-family:'Tajawal',sans-serif;font-size:28px;font-weight:800;color:var(--white);}
+.login-logo h1 span{color:var(--gold);}
+.login-logo p{font-size:13px;color:rgba(255,255,255,.4);margin-top:6px;}
+.form-group{margin-bottom:20px;}
+.form-label{font-size:13px;font-weight:600;color:rgba(255,255,255,.7);margin-bottom:8px;display:block;}
+.form-input{width:100%;background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.1);border-radius:12px;padding:13px 16px;font-family:'Cairo',sans-serif;font-size:14px;color:var(--white);transition:border-color .3s;direction:ltr;text-align:right;}
+.form-input::placeholder{color:rgba(255,255,255,.25);}
+.form-input:focus{outline:none;border-color:var(--gold);background:rgba(201,168,76,.05);}
+.form-select{width:100%;background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.1);border-radius:12px;padding:13px 16px;font-family:'Cairo',sans-serif;font-size:14px;color:var(--white);transition:border-color .3s;cursor:pointer;}
+.form-select:focus{outline:none;border-color:var(--gold);}
+.form-select option{background:#112240;color:var(--white);}
+.btn-primary{width:100%;background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--navy);border:none;padding:15px;border-radius:12px;font-family:'Tajawal',sans-serif;font-size:16px;font-weight:800;cursor:pointer;transition:all .3s;margin-top:8px;}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 8px 28px rgba(201,168,76,.35);}
+.login-hint{text-align:center;margin-top:20px;font-size:12px;color:rgba(255,255,255,.3);line-height:1.7;}
+.error-msg{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);border-radius:10px;padding:12px 16px;font-size:13px;color:#fca5a5;margin-bottom:16px;display:none;}
+
+/* ===== CARDS & STATS ===== */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-bottom:28px;}
+.stat-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:24px;transition:border-color .3s;}
+.stat-card:hover{border-color:rgba(201,168,76,.25);}
+.stat-label{font-size:12px;color:rgba(255,255,255,.45);font-weight:600;margin-bottom:10px;}
+.stat-value{font-family:'Tajawal',sans-serif;font-size:32px;font-weight:800;color:var(--white);}
+.stat-value.gold{color:var(--gold);}
+.stat-trend{font-size:12px;margin-top:6px;color:var(--success);}
+.card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:24px;margin-bottom:20px;}
+.card-title{font-family:'Tajawal',sans-serif;font-size:16px;font-weight:700;color:var(--white);margin-bottom:20px;display:flex;align-items:center;justify-content:space-between;}
+
+/* ===== TABLE ===== */
+.table-wrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;font-size:14px;}
+th{text-align:right;padding:12px 16px;font-size:11px;font-weight:700;color:rgba(255,255,255,.4);letter-spacing:.5px;text-transform:uppercase;border-bottom:1px solid rgba(255,255,255,.07);}
+td{padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.05);color:rgba(255,255,255,.8);vertical-align:middle;}
+tr:hover td{background:rgba(255,255,255,.02);}
+tr:last-child td{border-bottom:none;}
+
+/* ===== BADGES ===== */
+.badge{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:50px;font-size:11px;font-weight:700;}
+.badge-pending{background:rgba(245,158,11,.15);color:#fbbf24;border:1px solid rgba(245,158,11,.25);}
+.badge-confirmed{background:rgba(59,130,246,.15);color:#93c5fd;border:1px solid rgba(59,130,246,.25);}
+.badge-production{background:rgba(139,92,246,.15);color:#c4b5fd;border:1px solid rgba(139,92,246,.25);}
+.badge-shipped{background:rgba(16,185,129,.15);color:#6ee7b7;border:1px solid rgba(16,185,129,.25);}
+.badge-delivered{background:rgba(16,185,129,.25);color:#34d399;border:1px solid rgba(16,185,129,.4);}
+.badge-cancelled{background:rgba(239,68,68,.15);color:#fca5a5;border:1px solid rgba(239,68,68,.25);}
+.badge-admin{background:rgba(201,168,76,.15);color:var(--gold);border:1px solid rgba(201,168,76,.25);}
+.badge-sales{background:rgba(59,130,246,.15);color:#93c5fd;border:1px solid rgba(59,130,246,.25);}
+.badge-customer{background:rgba(16,185,129,.15);color:#6ee7b7;border:1px solid rgba(16,185,129,.25);}
+
+/* ===== BUTTONS ===== */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:10px;font-family:'Cairo',sans-serif;font-size:13px;font-weight:600;cursor:pointer;border:none;transition:all .2s;}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--navy);}
+.btn-gold:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(201,168,76,.3);}
+.btn-outline{background:transparent;border:1.5px solid rgba(255,255,255,.15);color:rgba(255,255,255,.7);}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);}
+.btn-sm{padding:6px 14px;font-size:12px;}
+.btn-danger{background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.3);color:#fca5a5;}
+.btn-danger:hover{background:rgba(239,68,68,.25);}
+.btn-success{background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.3);color:#6ee7b7;}
+.btn-success:hover{background:rgba(16,185,129,.25);}
+
+/* ===== ORDER FORM ===== */
+.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-bottom:24px;}
+.product-card{background:rgba(255,255,255,.04);border:1.5px solid rgba(255,255,255,.08);border-radius:14px;padding:18px;cursor:pointer;transition:all .25s;}
+.product-card:hover{border-color:rgba(201,168,76,.3);background:rgba(201,168,76,.05);}
+.product-card.in-cart{border-color:var(--gold);background:rgba(201,168,76,.08);}
+.product-cat{font-size:10px;font-weight:700;color:var(--gold);letter-spacing:1px;margin-bottom:8px;}
+.product-name{font-size:14px;font-weight:700;color:var(--white);margin-bottom:6px;line-height:1.4;}
+.product-unit{font-size:11px;color:rgba(255,255,255,.4);margin-bottom:10px;}
+.product-price{font-family:'Tajawal',sans-serif;font-size:18px;font-weight:800;color:var(--gold);}
+.product-price span{font-size:11px;font-weight:400;color:rgba(255,255,255,.4);}
+.qty-control{display:flex;align-items:center;gap:10px;margin-top:12px;}
+.qty-btn{width:28px;height:28px;border-radius:8px;background:rgba(255,255,255,.08);border:none;color:var(--white);cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:background .2s;}
+.qty-btn:hover{background:var(--gold);color:var(--navy);}
+.qty-val{font-size:15px;font-weight:700;color:var(--white);min-width:24px;text-align:center;}
+
+/* ===== CART ===== */
+.cart-summary{background:rgba(201,168,76,.06);border:1.5px solid rgba(201,168,76,.2);border-radius:16px;padding:24px;margin-top:20px;}
+.cart-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06);}
+.cart-row:last-of-type{border-bottom:none;}
+.cart-item-name{font-size:14px;color:var(--white);}
+.cart-item-sub{font-size:11px;color:rgba(255,255,255,.4);}
+.cart-item-total{font-size:14px;font-weight:700;color:var(--gold);}
+.cart-total-row{display:flex;justify-content:space-between;align-items:center;padding-top:16px;margin-top:8px;border-top:2px solid rgba(201,168,76,.3);}
+.cart-total-label{font-size:16px;font-weight:700;color:var(--white);}
+.cart-total-val{font-family:'Tajawal',sans-serif;font-size:28px;font-weight:800;color:var(--gold);}
+
+/* ===== ORDER TRACKER ===== */
+.tracker{display:flex;align-items:center;gap:0;margin:24px 0;overflow-x:auto;padding-bottom:8px;}
+.track-step{display:flex;flex-direction:column;align-items:center;flex:1;min-width:90px;}
+.track-circle{width:38px;height:38px;border-radius:50%;border:2.5px solid rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:rgba(255,255,255,.3);transition:all .3s;background:transparent;}
+.track-circle.done{background:var(--gold);border-color:var(--gold);color:var(--navy);}
+.track-circle.active{border-color:var(--gold);color:var(--gold);box-shadow:0 0 0 4px rgba(201,168,76,.15);}
+.track-label{font-size:10px;color:rgba(255,255,255,.4);margin-top:8px;text-align:center;white-space:nowrap;}
+.track-label.done,.track-label.active{color:var(--white);}
+.track-line{flex:1;height:2.5px;background:rgba(255,255,255,.1);margin-top:-18px;margin-bottom:18px;min-width:20px;}
+.track-line.done{background:var(--gold);}
+
+/* ===== PERFORMANCE ===== */
+.perf-bar-wrap{margin:12px 0;}
+.perf-bar-label{display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,.5);margin-bottom:6px;}
+.perf-bar{height:8px;background:rgba(255,255,255,.08);border-radius:10px;overflow:hidden;}
+.perf-bar-fill{height:100%;border-radius:10px;background:linear-gradient(90deg,var(--gold),var(--gold-light));transition:width .6s ease;}
+
+/* ===== MODAL ===== */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px);}
+.modal{background:#112240;border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:32px;width:100%;max-width:560px;max-height:90vh;overflow-y:auto;}
+.modal-title{font-family:'Tajawal',sans-serif;font-size:20px;font-weight:800;color:var(--white);margin-bottom:24px;}
+.modal-actions{display:flex;gap:12px;margin-top:24px;justify-content:flex-end;}
+
+/* ===== FORM ELEMENTS ===== */
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.form-textarea{width:100%;background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.1);border-radius:12px;padding:13px 16px;font-family:'Cairo',sans-serif;font-size:14px;color:var(--white);resize:vertical;min-height:80px;}
+.form-textarea:focus{outline:none;border-color:var(--gold);}
+.divider{height:1px;background:rgba(255,255,255,.07);margin:20px 0;}
+
+/* ===== EMPTY STATE ===== */
+.empty{text-align:center;padding:60px 20px;color:rgba(255,255,255,.3);}
+.empty-icon{font-size:48px;margin-bottom:16px;}
+.empty-title{font-size:16px;font-weight:700;color:rgba(255,255,255,.5);margin-bottom:8px;}
+.empty-sub{font-size:13px;}
+
+/* ===== FILTER BAR ===== */
+.filter-bar{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;align-items:center;}
+.filter-chip{padding:8px 16px;border-radius:50px;font-size:12px;font-weight:600;cursor:pointer;border:1.5px solid rgba(255,255,255,.1);color:rgba(255,255,255,.5);background:transparent;transition:all .2s;font-family:'Cairo',sans-serif;}
+.filter-chip:hover{border-color:var(--gold);color:var(--gold);}
+.filter-chip.active{background:var(--gold);border-color:var(--gold);color:var(--navy);}
+.search-input{flex:1;min-width:180px;background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.1);border-radius:50px;padding:9px 18px;font-family:'Cairo',sans-serif;font-size:13px;color:var(--white);direction:rtl;}
+.search-input::placeholder{color:rgba(255,255,255,.25);}
+.search-input:focus{outline:none;border-color:var(--gold);}
+
+/* ===== VISIT CARD ===== */
+.visit-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:16px 20px;margin-bottom:12px;display:flex;align-items:flex-start;gap:16px;}
+.visit-date-block{text-align:center;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.2);border-radius:10px;padding:10px 14px;flex-shrink:0;min-width:60px;}
+.visit-date-day{font-family:'Tajawal',sans-serif;font-size:22px;font-weight:800;color:var(--gold);}
+.visit-date-month{font-size:10px;color:rgba(255,255,255,.5);}
+.visit-info{flex:1;}
+.visit-customer{font-size:14px;font-weight:700;color:var(--white);}
+.visit-notes{font-size:12px;color:rgba(255,255,255,.5);margin-top:4px;line-height:1.5;}
+.visit-outcome{font-size:12px;color:var(--success);margin-top:4px;}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  .sidebar{display:none;}
+  .stats-grid{grid-template-columns:1fr 1fr;}
+  .form-row{grid-template-columns:1fr;}
+  .product-grid{grid-template-columns:1fr 1fr;}
+  .content{padding:16px;}
+}
+@media(max-width:480px){
+  .product-grid{grid-template-columns:1fr;}
+  .stats-grid{grid-template-columns:1fr;}
+}
+
+/* ===== ANIM ===== */
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+.fade-up{animation:fadeUp .4s ease both;}
+.hidden{display:none!important;}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginPage" class="login-wrap">
+  <div class="login-card fade-up">
+    <div class="login-logo">
+      <h1>تعبئة <span>الألومنيوم</span></h1>
+      <p>نظام إدارة علاقات العملاء</p>
+    </div>
+    <div id="loginError" class="error-msg">اسم المستخدم أو كلمة المرور غير صحيحة</div>
+    <div class="form-group">
+      <label class="form-label">اسم المستخدم</label>
+      <input id="loginUser" class="form-input" type="text" placeholder="أدخل اسم المستخدم" autocomplete="username">
+    </div>
+    <div class="form-group">
+      <label class="form-label">كلمة المرور</label>
+      <input id="loginPass" class="form-input" type="password" placeholder="أدخل كلمة المرور" autocomplete="current-password">
+    </div>
+    <button class="btn-primary" onclick="doLogin()">دخول</button>
+    <div class="login-hint">
+      <strong style="color:rgba(255,255,255,.5)">حسابات تجريبية:</strong><br>
+      مدير: admin / admin123 &nbsp;|&nbsp; عميل: cust1 / cust123<br>
+      مبيعات: sales1 / sales123
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="appPage" class="app hidden">
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">ALUMINUM CRM</div>
+      <div class="sidebar-sub">نظام إدارة العملاء</div>
+    </div>
+    <div class="sidebar-user">
+      <div class="avatar" id="sideAvatar">أ</div>
+      <div class="user-info">
+        <div class="user-name" id="sideUserName">—</div>
+        <div class="user-role" id="sideUserRole">—</div>
+      </div>
+    </div>
+    <div class="nav" id="sideNav"></div>
+    <div class="nav-logout">
+      <button class="btn-logout" onclick="doLogout()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+        تسجيل الخروج
+      </button>
+    </div>
+  </div>
+  <!-- Main content -->
+  <div class="main">
+    <div class="topbar">
+      <div>
+        <div class="page-title" id="pageTitle">لوحة التحكم</div>
+        <div class="page-sub" id="pageSub"></div>
+      </div>
+      <div id="topbarActions"></div>
+    </div>
+    <div class="content" id="mainContent"></div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div id="modalOverlay" class="modal-overlay hidden" onclick="closeModal(event)">
+  <div class="modal" id="modalBox" onclick="event.stopPropagation()">
+    <div class="modal-title" id="modalTitle"></div>
+    <div id="modalBody"></div>
+    <div class="modal-actions" id="modalActions"></div>
+  </div>
+</div>
+
+<script>
+// ===== DATA =====
+const SEED = {
+  users:[
+    {id:'u1',name:'أحمد المدير',username:'admin',password:'admin123',role:'admin',phone:'01001111111',email:'admin@aluminumco.com'},
+    {id:'u2',name:'شركة النور للأغذية',username:'cust1',password:'cust123',role:'customer',phone:'01002222222',email:'alnour@example.com',company:'شركة النور للأغذية',address:'القاهرة — مدينة نصر',creditLimit:500000,salesId:'u4'},
+    {id:'u3',name:'مصانع الأمل للتعبئة',username:'cust2',password:'cust123',role:'customer',phone:'01003333333',email:'amal@example.com',company:'مصانع الأمل للتعبئة',address:'الإسكندرية — برج العرب',creditLimit:800000,salesId:'u5'},
+    {id:'u4',name:'محمد السيد',username:'sales1',password:'sales123',role:'sales',phone:'01234567890',email:'msayed@aluminumco.com',region:'القاهرة الكبرى'},
+    {id:'u5',name:'سارة أحمد',username:'sales2',password:'sales123',role:'sales',phone:'01098765432',email:'sarahmed@aluminumco.com',region:'الدلتا والإسكندرية'},
+  ],
+  products:[
+    {id:'p1',name:'رول رقائق ألومنيوم 20 ميكرون',category:'رولات',unit:'رول',price:1200,stock:500},
+    {id:'p2',name:'رول رقائق ألومنيوم 30 ميكرون',category:'رولات',unit:'رول',price:1800,stock:300},
+    {id:'p3',name:'رول فويل هيت سيل 25 ميكرون',category:'رولات',unit:'رول',price:1500,stock:350},
+    {id:'p4',name:'أطباق ألومنيوم 500ml',category:'أطباق',unit:'كرتون (200 قطعة)',price:450,stock:1000},
+    {id:'p5',name:'أطباق ألومنيوم 1000ml',category:'أطباق',unit:'كرتون (100 قطعة)',price:650,stock:800},
+    {id:'p6',name:'أطباق ألومنيوم 2000ml',category:'أطباق',unit:'كرتون (50 قطعة)',price:850,stock:600},
+    {id:'p7',name:'أغطية بلستر ألومنيوم',category:'بلستر',unit:'كجم',price:280,stock:2000},
+    {id:'p8',name:'شرائط ألومنيوم للسدادة',category:'شرائط',unit:'رول',price:950,stock:400},
+    {id:'p9',name:'أنابيب ألومنيوم 50ml',category:'أنابيب',unit:'كرتون (500 قطعة)',price:2200,stock:200},
+    {id:'p10',name:'أنابيب ألومنيوم 100ml',category:'أنابيب',unit:'كرتون (200 قطعة)',price:1900,stock:250},
+  ],
+  orders:[
+    {id:'ord-2026-001',customerId:'u2',items:[{productId:'p1',qty:10,price:1200},{productId:'p7',qty:50,price:280}],total:26000,status:'delivered',createdAt:'2026-04-10',updatedAt:'2026-04-18',assignedTo:'u4',notes:''},
+    {id:'ord-2026-002',customerId:'u3',items:[{productId:'p4',qty:20,price:450},{productId:'p5',qty:10,price:650}],total:15500,status:'shipped',createdAt:'2026-05-01',updatedAt:'2026-05-10',assignedTo:'u5',notes:'التسليم للمخزن الرئيسي'},
+    {id:'ord-2026-003',customerId:'u2',items:[{productId:'p2',qty:5,price:1800}],total:9000,status:'production',createdAt:'2026-05-10',updatedAt:'2026-05-11',assignedTo:'u4',notes:''},
+    {id:'ord-2026-004',customerId:'u3',items:[{productId:'p9',qty:3,price:2200},{productId:'p3',qty:8,price:1500}],total:18600,status:'confirmed',createdAt:'2026-05-13',updatedAt:'2026-05-13',assignedTo:'u5',notes:''},
+    {id:'ord-2026-005',customerId:'u2',items:[{productId:'p8',qty:15,price:950}],total:14250,status:'pending',createdAt:'2026-05-14',updatedAt:'2026-05-14',assignedTo:'u4',notes:'عاجل'},
+  ],
+  visits:[
+    {id:'v1',salesId:'u4',customerId:'u2',date:'2026-05-05',type:'ميداني',notes:'مناقشة احتياجات الربع القادم والعروض الجديدة',outcome:'إيجابي — متوقع طلب كبير'},
+    {id:'v2',salesId:'u5',customerId:'u3',date:'2026-05-08',type:'ميداني',notes:'عرض منتجات الأطباق الجديدة وتقديم عينات',outcome:'اهتمام بالأطباق 2000ml'},
+    {id:'v3',salesId:'u4',customerId:'u2',date:'2026-04-20',type:'هاتفي',notes:'متابعة طلب ord-2026-001',outcome:'تم التأكيد على موعد التسليم'},
+  ]
+};
+
+function initData(){
+  if(!localStorage.getItem('crm_init')){
+    localStorage.setItem('crm_users',JSON.stringify(SEED.users));
+    localStorage.setItem('crm_products',JSON.stringify(SEED.products));
+    localStorage.setItem('crm_orders',JSON.stringify(SEED.orders));
+    localStorage.setItem('crm_visits',JSON.stringify(SEED.visits));
+    localStorage.setItem('crm_init','1');
+  }
+}
+const DB={
+  get(k){return JSON.parse(localStorage.getItem('crm_'+k)||'[]');},
+  set(k,v){localStorage.setItem('crm_'+k,JSON.stringify(v));},
+  find(k,id){return DB.get(k).find(r=>r.id===id);},
+  update(k,id,patch){const arr=DB.get(k);const i=arr.findIndex(r=>r.id===id);if(i>=0){arr[i]={...arr[i],...patch};DB.set(k,arr);}},
+  add(k,item){const arr=DB.get(k);arr.push(item);DB.set(k,arr);},
+  remove(k,id){DB.set(k,DB.get(k).filter(r=>r.id!==id));}
+};
+
+// ===== AUTH =====
+let currentUser=null;
+function doLogin(){
+  const u=document.getElementById('loginUser').value.trim();
+  const p=document.getElementById('loginPass').value.trim();
+  const users=DB.get('users');
+  const user=users.find(x=>x.username===u&&x.password===p);
+  document.getElementById('loginError').style.display=user?'none':'block';
+  if(!user)return;
+  currentUser=user;
+  document.getElementById('loginPage').classList.add('hidden');
+  document.getElementById('appPage').classList.remove('hidden');
+  setupSidebar();
+  navigate(defaultView());
+}
+function doLogout(){
+  currentUser=null;
+  cart={};
+  document.getElementById('appPage').classList.add('hidden');
+  document.getElementById('loginPage').classList.remove('hidden');
+  document.getElementById('loginUser').value='';
+  document.getElementById('loginPass').value='';
+}
+function defaultView(){
+  if(currentUser.role==='admin') return 'adminDash';
+  if(currentUser.role==='sales') return 'salesDash';
+  return 'custDash';
+}
+document.getElementById('loginPass').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
+
+// ===== SIDEBAR =====
+const NAVS={
+  admin:[
+    {section:'الرئيسية'},
+    {id:'adminDash',label:'لوحة التحكم',icon:'grid'},
+    {section:'الطلبات'},
+    {id:'adminOrders',label:'إدارة الطلبات',icon:'list'},
+    {section:'العملاء'},
+    {id:'adminCustomers',label:'قائمة العملاء',icon:'users'},
+    {id:'adminPerformance',label:'أداء العملاء',icon:'bar-chart'},
+    {section:'فريق المبيعات'},
+    {id:'adminSales',label:'إدارة الفريق',icon:'briefcase'},
+    {id:'adminVisits',label:'سجل الزيارات',icon:'map-pin'},
+    {section:'الإعدادات'},
+    {id:'adminProducts',label:'المنتجات',icon:'package'},
+  ],
+  customer:[
+    {section:'الرئيسية'},
+    {id:'custDash',label:'لوحة التحكم',icon:'grid'},
+    {section:'الطلبات'},
+    {id:'custNewOrder',label:'طلب جديد',icon:'plus-circle'},
+    {id:'custOrders',label:'طلباتي',icon:'list'},
+  ],
+  sales:[
+    {section:'الرئيسية'},
+    {id:'salesDash',label:'لوحة التحكم',icon:'grid'},
+    {section:'العمل الميداني'},
+    {id:'salesCustomers',label:'عملائي',icon:'users'},
+    {id:'salesVisits',label:'سجل الزيارات',icon:'map-pin'},
+    {id:'salesOrders',label:'الطلبات',icon:'list'},
+  ]
+};
+const ICONS={
+  grid:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>',
+  list:'<line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>',
+  users:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  'bar-chart':'<line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>',
+  briefcase:'<rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+  'map-pin':'<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>',
+  package:'<line x1="16.5" y1="9.4" x2="7.5" y2="4.21"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/>',
+  'plus-circle':'<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>',
+};
+function svgIcon(name){return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]||''}</svg>`;}
+function setupSidebar(){
+  document.getElementById('sideAvatar').textContent=currentUser.name[0];
+  document.getElementById('sideUserName').textContent=currentUser.name;
+  const roleLabel={admin:'مدير النظام',customer:'عميل',sales:'مندوب مبيعات'};
+  document.getElementById('sideUserRole').textContent=roleLabel[currentUser.role]||currentUser.role;
+  const nav=document.getElementById('sideNav');
+  nav.innerHTML='';
+  const items=NAVS[currentUser.role]||[];
+  items.forEach(item=>{
+    if(item.section){
+      nav.innerHTML+=`<div class="nav-section">${item.section}</div>`;
+    } else {
+      nav.innerHTML+=`<div class="nav-item" id="nav_${item.id}" onclick="navigate('${item.id}')">${svgIcon(item.icon)}<span>${item.label}</span></div>`;
+    }
+  });
+}
+function setActiveNav(id){
+  document.querySelectorAll('.nav-item').forEach(el=>el.classList.remove('active'));
+  const el=document.getElementById('nav_'+id);
+  if(el)el.classList.add('active');
+}
+
+// ===== ROUTING =====
+function navigate(view,...args){
+  setActiveNav(view);
+  document.getElementById('topbarActions').innerHTML='';
+  const views={
+    adminDash,adminOrders,adminCustomers,adminPerformance,adminSales,adminVisits,adminProducts,
+    custDash,custNewOrder,custOrders,
+    salesDash,salesCustomers,salesVisits,salesOrders
+  };
+  if(views[view]) views[view](...args);
+}
+function setPage(title,sub,html){
+  document.getElementById('pageTitle').textContent=title;
+  document.getElementById('pageSub').textContent=sub||'';
+  document.getElementById('mainContent').innerHTML=`<div class="fade-up">${html}</div>`;
+}
+
+// ===== HELPERS =====
+const statusMap={
+  pending:{label:'معلق',cls:'badge-pending'},
+  confirmed:{label:'مؤكد',cls:'badge-confirmed'},
+  production:{label:'قيد التصنيع',cls:'badge-production'},
+  shipped:{label:'تم الشحن',cls:'badge-shipped'},
+  delivered:{label:'تم التسليم',cls:'badge-delivered'},
+  cancelled:{label:'ملغي',cls:'badge-cancelled'}
+};
+function statusBadge(s){const m=statusMap[s]||{label:s,cls:'badge-confirmed'};return `<span class="badge ${m.cls}">${m.label}</span>`;}
+function fmt(n){return Number(n).toLocaleString('ar-EG');}
+function orderId(){return 'ord-'+Date.now();}
+function visId(){return 'vis-'+Date.now();}
+function today(){return new Date().toISOString().split('T')[0];}
+function userName(id){const u=DB.find('users',id);return u?u.name:'—';}
+function productName(id){const p=DB.find('products',id);return p?p.name:'—';}
+
+// ===== MODAL =====
+function openModal(title,bodyHtml,actions){
+  document.getElementById('modalTitle').textContent=title;
+  document.getElementById('modalBody').innerHTML=bodyHtml;
+  document.getElementById('modalActions').innerHTML=actions||'';
+  document.getElementById('modalOverlay').classList.remove('hidden');
+}
+function closeModal(e){if(!e||e.target===document.getElementById('modalOverlay'))document.getElementById('modalOverlay').classList.add('hidden');}
+
+// ===== ADMIN VIEWS =====
+function adminDash(){
+  const orders=DB.get('orders');
+  const customers=DB.get('users').filter(u=>u.role==='customer');
+  const sales=DB.get('users').filter(u=>u.role==='sales');
+  const revenue=orders.filter(o=>o.status==='delivered').reduce((s,o)=>s+o.total,0);
+  const pending=orders.filter(o=>o.status==='pending').length;
+  const recentOrders=orders.slice(-5).reverse();
+  setPage('لوحة التحكم','مرحباً، '+currentUser.name,`
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-label">إجمالي الطلبات</div><div class="stat-value">${orders.length}</div><div class="stat-trend">↑ نشط</div></div>
+      <div class="stat-card"><div class="stat-label">الإيرادات المحققة</div><div class="stat-value gold">${fmt(revenue)}</div><div class="stat-trend" style="color:var(--gold)">جنيه مصري</div></div>
+      <div class="stat-card"><div class="stat-label">الطلبات المعلقة</div><div class="stat-value" style="color:var(--warning)">${pending}</div><div class="stat-trend" style="color:var(--warning)">تحتاج مراجعة</div></div>
+      <div class="stat-card"><div class="stat-label">العملاء النشطين</div><div class="stat-value">${customers.length}</div><div class="stat-trend">مندوبين: ${sales.length}</div></div>
+    </div>
+    <div class="card">
+      <div class="card-title">آخر الطلبات <button class="btn btn-outline btn-sm" onclick="navigate('adminOrders')">عرض الكل</button></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>رقم الطلب</th><th>العميل</th><th>الإجمالي</th><th>الحالة</th><th>التاريخ</th></tr></thead>
+        <tbody>${recentOrders.map(o=>`
+          <tr>
+            <td><code style="color:var(--gold);font-size:12px">${o.id}</code></td>
+            <td>${userName(o.customerId)}</td>
+            <td style="color:var(--gold);font-weight:700">${fmt(o.total)} ج.م</td>
+            <td>${statusBadge(o.status)}</td>
+            <td style="color:rgba(255,255,255,.4)">${o.createdAt}</td>
+          </tr>`).join('')}
+        </tbody>
+      </table></div>
+    </div>`);
+}
+
+function adminOrders(){
+  const orders=DB.get('orders');
+  const filter=window._orderFilter||'all';
+  const search=(window._orderSearch||'').toLowerCase();
+  let filtered=orders;
+  if(filter!=='all') filtered=filtered.filter(o=>o.status===filter);
+  if(search) filtered=filtered.filter(o=>o.id.toLowerCase().includes(search)||userName(o.customerId).toLowerCase().includes(search));
+  filtered=filtered.slice().reverse();
+  setPage('إدارة الطلبات',`${orders.length} طلب إجمالاً`,`
+    <div class="filter-bar">
+      <input class="search-input" placeholder="بحث برقم الطلب أو اسم العميل..." value="${window._orderSearch||''}"
+        oninput="window._orderSearch=this.value;adminOrders()">
+      ${['all','pending','confirmed','production','shipped','delivered','cancelled'].map(s=>`
+        <button class="filter-chip ${filter===s?'active':''}" onclick="window._orderFilter='${s}';adminOrders()">
+          ${s==='all'?'الكل':statusMap[s]?.label||s}
+        </button>`).join('')}
+    </div>
+    <div class="card" style="padding:0">
+      <div class="table-wrap"><table>
+        <thead><tr><th>رقم الطلب</th><th>العميل</th><th>المنتجات</th><th>الإجمالي</th><th>الحالة</th><th>المندوب</th><th>التاريخ</th><th>إجراءات</th></tr></thead>
+        <tbody>${filtered.length?filtered.map(o=>`
+          <tr>
+            <td><code style="color:var(--gold);font-size:12px">${o.id}</code></td>
+            <td style="font-weight:600">${userName(o.customerId)}</td>
+            <td style="color:rgba(255,255,255,.5);font-size:12px">${o.items.length} صنف</td>
+            <td style="color:var(--gold);font-weight:700">${fmt(o.total)} ج.م</td>
+            <td>${statusBadge(o.status)}</td>
+            <td style="font-size:12px;color:rgba(255,255,255,.5)">${userName(o.assignedTo)}</td>
+            <td style="color:rgba(255,255,255,.4);font-size:12px">${o.createdAt}</td>
+            <td><button class="btn btn-outline btn-sm" onclick="adminViewOrder('${o.id}')">عرض</button></td>
+          </tr>`).join(''):`
+          <tr><td colspan="8"><div class="empty"><div class="empty-icon">📦</div><div class="empty-title">لا توجد طلبات</div></div></td></tr>`}
+        </tbody>
+      </table></div>
+    </div>`);
+}
+
+function adminViewOrder(id){
+  const o=DB.find('orders',id);
+  const products=DB.get('products');
+  const statuses=['pending','confirmed','production','shipped','delivered','cancelled'];
+  openModal('تفاصيل الطلب: '+id,`
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px">
+      <div><div style="font-size:11px;color:rgba(255,255,255,.4);margin-bottom:4px">العميل</div><div style="font-weight:700">${userName(o.customerId)}</div></div>
+      <div><div style="font-size:11px;color:rgba(255,255,255,.4);margin-bottom:4px">المندوب</div><div>${userName(o.assignedTo)}</div></div>
+      <div><div style="font-size:11px;color:rgba(255,255,255,.4);margin-bottom:4px">تاريخ الطلب</div><div>${o.createdAt}</div></div>
+      <div><div style="font-size:11px;color:rgba(255,255,255,.4);margin-bottom:4px">الحالة</div><div>${statusBadge(o.status)}</div></div>
+    </div>
+    <div class="divider"></div>
+    <div style="margin-bottom:16px">
+      <div style="font-size:12px;color:rgba(255,255,255,.4);margin-bottom:10px;font-weight:700">الأصناف</div>
+      ${o.items.map(it=>{const p=products.find(x=>x.id===it.productId);return `
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+          <div><div style="font-size:13px;font-weight:600">${p?p.name:it.productId}</div><div style="font-size:11px;color:rgba(255,255,255,.4)">${it.qty} × ${fmt(it.price)} ج.م</div></div>
+          <div style="color:var(--gold);font-weight:700">${fmt(it.qty*it.price)} ج.م</div>
+        </div>`}).join('')}
+      <div style="display:flex;justify-content:space-between;align-items:center;padding-top:14px;margin-top:4px;border-top:2px solid rgba(201,168,76,.3)">
+        <span style="font-weight:700">الإجمالي</span>
+        <span style="font-size:22px;font-weight:800;color:var(--gold)">${fmt(o.total)} ج.م</span>
+      </div>
+    </div>
+    ${o.notes?`<div style="background:rgba(255,255,255,.03);border-radius:10px;padding:12px;font-size:13px;color:rgba(255,255,255,.6);margin-bottom:16px">ملاحظات: ${o.notes}</div>`:''}
+    <div class="divider"></div>
+    <div>
+      <div style="font-size:12px;color:rgba(255,255,255,.4);margin-bottom:10px;font-weight:700">تحديث الحالة</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        ${statuses.map(s=>`<button class="btn btn-sm ${o.status===s?'btn-gold':'btn-outline'}" onclick="updateOrderStatus('${id}','${s}')">${statusMap[s].label}</button>`).join('')}
+      </div>
+    </div>`,
+    `<button class="btn btn-outline" onclick="closeModal()">إغلاق</button>`);
+}
+function updateOrderStatus(id,status){
+  DB.update('orders',id,{status,updatedAt:today()});
+  closeModal();
+  adminOrders();
+}
+
+function adminCustomers(){
+  const customers=DB.get('users').filter(u=>u.role==='customer');
+  const orders=DB.get('orders');
+  setPage('العملاء',`${customers.length} عملاء`,`
+    <div style="display:flex;justify-content:flex-end;margin-bottom:16px">
+      <button class="btn btn-gold" onclick="openAddCustomer()">+ إضافة عميل</button>
+    </div>
+    <div class="card" style="padding:0"><div class="table-wrap"><table>
+      <thead><tr><th>الشركة</th><th>المسؤول</th><th>الهاتف</th><th>الطلبات</th><th>إجمالي المشتريات</th><th>المندوب</th><th>إجراءات</th></tr></thead>
+      <tbody>${customers.map(c=>{
+        const cOrders=orders.filter(o=>o.customerId===c.id);
+        const total=cOrders.reduce((s,o)=>s+o.total,0);
+        const sales=DB.find('users',c.salesId);
+        return `<tr>
+          <td><div style="font-weight:700">${c.company||c.name}</div><div style="font-size:11px;color:rgba(255,255,255,.4)">${c.address||''}</div></td>
+          <td>${c.name}</td>
+          <td style="font-size:13px;direction:ltr;text-align:right">${c.phone||'—'}</td>
+          <td><span style="color:var(--gold);font-weight:700">${cOrders.length}</span></td>
+          <td style="color:var(--gold);font-weight:700">${fmt(total)} ج.م</td>
+          <td style="font-size:12px">${sales?sales.name:'غير محدد'}</td>
+          <td><button class="btn btn-outline btn-sm" onclick="viewCustomerDetail('${c.id}')">تفاصيل</button></td>
+        </tr>`;
+      }).join('')}
+      </tbody>
+    </table></div></div>`);
+}
+
+function viewCustomerDetail(id){
+  const c=DB.find('users',id);
+  const orders=DB.get('orders').filter(o=>o.customerId===id);
+  const delivered=orders.filter(o=>o.status==='delivered');
+  const total=orders.reduce((s,o)=>s+o.total,0);
+  const salesUsers=DB.get('users').filter(u=>u.role==='sales');
+  openModal(c.company||c.name,`
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px">
+      <div><div style="font-size:11px;color:rgba(255,255,255,.4);margin-bottom:4px">المسؤول</div><div style="font-weight:700">${c.name}</div></div>
+      <div><div style="font-size:11px;color:rgba(255,255,255,.4);margin-bottom:4px">الهاتف</div><div style="direction:ltr;text-align:right">${c.phone||'—'}</div></div>
+      <div><div style="font-size:11px;color:rgba(255,255,255,.4);margin-bottom:4px">البريد</div><div style="font-size:12px">${c.email||'—'}</div></div>
+      <div><div style="font-size:11px;color:rgba(255,255,255,.4);margin-bottom:4px">العنوان</div><div style="font-size:12px">${c.address||'—'}</div></div>
+      <div><div style="font-size:11px;color:rgba(255,255,255,.4);margin-bottom:4px">حد الائتمان</div><div style="color:var(--gold);font-weight:700">${fmt(c.creditLimit||0)} ج.م</div></div>
+      <div><div style="font-size:11px;color:rgba(255,255,255,.4);margin-bottom:4px">إجمالي المشتريات</div><div style="color:var(--gold);font-weight:700">${fmt(total)} ج.م</div></div>
+    </div>
+    <div class="divider"></div>
+    <div style="margin-bottom:16px">
+      <div style="font-size:12px;color:rgba(255,255,255,.4);margin-bottom:8px;font-weight:700">تعيين المندوب</div>
+      <select class="form-select" id="assignSales_${id}" onchange="assignSalesRep('${id}',this.value)">
+        <option value="">— بدون مندوب —</option>
+        ${salesUsers.map(s=>`<option value="${s.id}" ${c.salesId===s.id?'selected':''}>${s.name} (${s.region||''})</option>`).join('')}
+      </select>
+    </div>
+    <div>
+      <div style="font-size:12px;color:rgba(255,255,255,.4);margin-bottom:10px;font-weight:700">الطلبات الأخيرة (${orders.length})</div>
+      ${orders.slice(-3).reverse().map(o=>`
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+          <div><code style="font-size:11px;color:var(--gold)">${o.id}</code><div style="font-size:11px;color:rgba(255,255,255,.4)">${o.createdAt}</div></div>
+          <div style="display:flex;align-items:center;gap:12px">${statusBadge(o.status)}<span style="color:var(--gold);font-size:13px;font-weight:700">${fmt(o.total)} ج.م</span></div>
+        </div>`).join('')||'<div style="color:rgba(255,255,255,.3);font-size:13px">لا توجد طلبات</div>'}
+    </div>`,
+    `<button class="btn btn-outline" onclick="closeModal()">إغلاق</button>`);
+}
+function assignSalesRep(customerId,salesId){
+  DB.update('users',customerId,{salesId:salesId||null});
+}
+
+function openAddCustomer(){
+  const salesUsers=DB.get('users').filter(u=>u.role==='sales');
+  openModal('إضافة عميل جديد',`
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">اسم الشركة *</label><input class="form-input" id="nc_company" placeholder="شركة ..."></div>
+      <div class="form-group"><label class="form-label">اسم المسؤول *</label><input class="form-input" id="nc_name" placeholder="الاسم الكامل"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">اسم المستخدم *</label><input class="form-input" id="nc_user" placeholder="للدخول للنظام" style="direction:ltr;text-align:right"></div>
+      <div class="form-group"><label class="form-label">كلمة المرور *</label><input class="form-input" id="nc_pass" type="password" placeholder="كلمة المرور"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">الهاتف</label><input class="form-input" id="nc_phone" placeholder="01xxxxxxxxx" style="direction:ltr;text-align:right"></div>
+      <div class="form-group"><label class="form-label">البريد الإلكتروني</label><input class="form-input" id="nc_email" placeholder="email@example.com" style="direction:ltr;text-align:right"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">العنوان</label><input class="form-input" id="nc_addr" placeholder="المدينة — الحي"></div>
+      <div class="form-group"><label class="form-label">حد الائتمان (ج.م)</label><input class="form-input" id="nc_credit" type="number" placeholder="500000"></div>
+    </div>
+    <div class="form-group"><label class="form-label">المندوب المسؤول</label>
+      <select class="form-select" id="nc_sales">
+        <option value="">— بدون مندوب —</option>
+        ${salesUsers.map(s=>`<option value="${s.id}">${s.name}</option>`).join('')}
+      </select>
+    </div>
+    <div id="nc_err" style="color:#fca5a5;font-size:13px;margin-top:8px"></div>`,
+    `<button class="btn btn-outline" onclick="closeModal()">إلغاء</button>
+     <button class="btn btn-gold" onclick="saveNewCustomer()">حفظ العميل</button>`);
+}
+function saveNewCustomer(){
+  const company=document.getElementById('nc_company').value.trim();
+  const name=document.getElementById('nc_name').value.trim();
+  const username=document.getElementById('nc_user').value.trim();
+  const password=document.getElementById('nc_pass').value.trim();
+  if(!company||!name||!username||!password){document.getElementById('nc_err').textContent='يرجى ملء الحقول المطلوبة';return;}
+  const users=DB.get('users');
+  if(users.find(u=>u.username===username)){document.getElementById('nc_err').textContent='اسم المستخدم مستخدم بالفعل';return;}
+  const newUser={
+    id:'u'+Date.now(),name,username,password,role:'customer',
+    company,phone:document.getElementById('nc_phone').value.trim(),
+    email:document.getElementById('nc_email').value.trim(),
+    address:document.getElementById('nc_addr').value.trim(),
+    creditLimit:parseInt(document.getElementById('nc_credit').value)||300000,
+    salesId:document.getElementById('nc_sales').value||null
+  };
+  DB.add('users',newUser);
+  closeModal();
+  adminCustomers();
+}
+
+function adminPerformance(){
+  const customers=DB.get('users').filter(u=>u.role==='customer');
+  const orders=DB.get('orders');
+  const rows=customers.map(c=>{
+    const cOrders=orders.filter(o=>o.customerId===c.id);
+    const delivered=cOrders.filter(o=>o.status==='delivered');
+    const total=cOrders.reduce((s,o)=>s+o.total,0);
+    const completionRate=cOrders.length?Math.round(delivered.length/cOrders.length*100):0;
+    const score=Math.min(100,Math.round(completionRate*0.5+Math.min(50,total/10000)));
+    return{c,cOrders,total,completionRate,score};
+  }).sort((a,b)=>b.score-a.score);
+  setPage('أداء العملاء','تقييم شامل للعملاء',`
+    ${rows.map(({c,cOrders,total,completionRate,score})=>`
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:16px;margin-bottom:20px">
+          <div style="width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-light));display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:var(--navy);flex-shrink:0">${(c.company||c.name)[0]}</div>
+          <div style="flex:1">
+            <div style="font-size:16px;font-weight:700">${c.company||c.name}</div>
+            <div style="font-size:12px;color:rgba(255,255,255,.4)">${c.address||''}</div>
+          </div>
+          <div style="text-align:center">
+            <div style="font-family:'Tajawal',sans-serif;font-size:36px;font-weight:800;color:${score>=70?'var(--success)':score>=40?'var(--warning)':'var(--danger)'}">${score}</div>
+            <div style="font-size:10px;color:rgba(255,255,255,.4)">نقاط الأداء</div>
+          </div>
+        </div>
+        <div class="perf-bar-wrap"><div class="perf-bar-label"><span>معدل إتمام الطلبات</span><span>${completionRate}%</span></div><div class="perf-bar"><div class="perf-bar-fill" style="width:${completionRate}%"></div></div></div>
+        <div class="perf-bar-wrap"><div class="perf-bar-label"><span>حجم المشتريات</span><span>${fmt(total)} ج.م</span></div><div class="perf-bar"><div class="perf-bar-fill" style="width:${Math.min(100,total/10000)}%;background:linear-gradient(90deg,var(--info),#60a5fa)"></div></div></div>
+        <div style="display:flex;gap:24px;margin-top:16px;flex-wrap:wrap">
+          <div><div style="font-size:11px;color:rgba(255,255,255,.4)">إجمالي الطلبات</div><div style="font-size:20px;font-weight:800;color:var(--white)">${cOrders.length}</div></div>
+          <div><div style="font-size:11px;color:rgba(255,255,255,.4)">طلبات مكتملة</div><div style="font-size:20px;font-weight:800;color:var(--success)">${cOrders.filter(o=>o.status==='delivered').length}</div></div>
+          <div><div style="font-size:11px;color:rgba(255,255,255,.4)">حد الائتمان</div><div style="font-size:20px;font-weight:800;color:var(--gold)">${fmt(c.creditLimit||0)}</div></div>
+        </div>
+      </div>`).join('')}`);
+}
+
+function adminSales(){
+  const salesReps=DB.get('users').filter(u=>u.role==='sales');
+  const orders=DB.get('orders');
+  const visits=DB.get('visits');
+  const customers=DB.get('users').filter(u=>u.role==='customer');
+  setPage('فريق المبيعات',`${salesReps.length} مندوبين`,`
+    <div style="display:flex;justify-content:flex-end;margin-bottom:16px">
+      <button class="btn btn-gold" onclick="openAddSales()">+ إضافة مندوب</button>
+    </div>
+    <div class="stats-grid">
+      ${salesReps.map(s=>{
+        const sOrders=orders.filter(o=>o.assignedTo===s.id);
+        const sVisits=visits.filter(v=>v.salesId===s.id);
+        const sCust=customers.filter(c=>c.salesId===s.id);
+        const revenue=sOrders.filter(o=>o.status==='delivered').reduce((acc,o)=>acc+o.total,0);
+        return `<div class="card">
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px">
+            <div style="width:48px;height:48px;border-radius:50%;background:rgba(59,130,246,.2);border:2px solid rgba(59,130,246,.4);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:#93c5fd;flex-shrink:0">${s.name[0]}</div>
+            <div><div style="font-size:15px;font-weight:700">${s.name}</div><div style="font-size:11px;color:rgba(255,255,255,.4)">${s.region||''}</div></div>
+          </div>
+          <div class="divider" style="margin:12px 0"></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;text-align:center">
+            <div><div style="font-size:10px;color:rgba(255,255,255,.4);margin-bottom:4px">العملاء</div><div style="font-size:22px;font-weight:800;color:var(--white)">${sCust.length}</div></div>
+            <div><div style="font-size:10px;color:rgba(255,255,255,.4);margin-bottom:4px">الطلبات</div><div style="font-size:22px;font-weight:800;color:var(--gold)">${sOrders.length}</div></div>
+            <div><div style="font-size:10px;color:rgba(255,255,255,.4);margin-bottom:4px">الزيارات</div><div style="font-size:22px;font-weight:800;color:#93c5fd">${sVisits.length}</div></div>
+          </div>
+          <div style="margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.07)">
+            <div style="font-size:11px;color:rgba(255,255,255,.4)">إيرادات محققة</div>
+            <div style="font-size:18px;font-weight:800;color:var(--success)">${fmt(revenue)} ج.م</div>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>`);
+}
+
+function openAddSales(){
+  openModal('إضافة مندوب مبيعات',`
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">الاسم الكامل *</label><input class="form-input" id="ns_name" placeholder="الاسم"></div>
+      <div class="form-group"><label class="form-label">المنطقة</label><input class="form-input" id="ns_region" placeholder="القاهرة — الجيزة ..."></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">اسم المستخدم *</label><input class="form-input" id="ns_user" placeholder="للدخول" style="direction:ltr;text-align:right"></div>
+      <div class="form-group"><label class="form-label">كلمة المرور *</label><input class="form-input" id="ns_pass" type="password"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">الهاتف</label><input class="form-input" id="ns_phone" style="direction:ltr;text-align:right"></div>
+      <div class="form-group"><label class="form-label">البريد</label><input class="form-input" id="ns_email" style="direction:ltr;text-align:right"></div>
+    </div>
+    <div id="ns_err" style="color:#fca5a5;font-size:13px;margin-top:8px"></div>`,
+    `<button class="btn btn-outline" onclick="closeModal()">إلغاء</button>
+     <button class="btn btn-gold" onclick="saveNewSales()">حفظ المندوب</button>`);
+}
+function saveNewSales(){
+  const name=document.getElementById('ns_name').value.trim();
+  const username=document.getElementById('ns_user').value.trim();
+  const password=document.getElementById('ns_pass').value.trim();
+  if(!name||!username||!password){document.getElementById('ns_err').textContent='يرجى ملء الحقول المطلوبة';return;}
+  const users=DB.get('users');
+  if(users.find(u=>u.username===username)){document.getElementById('ns_err').textContent='اسم المستخدم مستخدم بالفعل';return;}
+  DB.add('users',{id:'u'+Date.now(),name,username,password,role:'sales',phone:document.getElementById('ns_phone').value.trim(),email:document.getElementById('ns_email').value.trim(),region:document.getElementById('ns_region').value.trim()});
+  closeModal();adminSales();
+}
+
+function adminVisits(){
+  const visits=DB.get('visits').slice().reverse();
+  setPage('سجل الزيارات',`${visits.length} زيارة مسجلة`,`
+    <div style="display:flex;justify-content:flex-end;margin-bottom:16px">
+      <button class="btn btn-gold" onclick="openAddVisitAdmin()">+ تسجيل زيارة</button>
+    </div>
+    ${visits.length?visits.map(v=>{
+      const d=v.date.split('-');
+      return `<div class="visit-card">
+        <div class="visit-date-block">
+          <div class="visit-date-day">${d[2]}</div>
+          <div class="visit-date-month">${['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][parseInt(d[1])-1]}</div>
+        </div>
+        <div class="visit-info">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px">
+            <div class="visit-customer">${userName(v.customerId)}</div>
+            <span class="badge badge-confirmed" style="font-size:10px">${v.type||'ميداني'}</span>
+          </div>
+          <div style="font-size:11px;color:rgba(255,255,255,.4);margin-bottom:4px">المندوب: ${userName(v.salesId)}</div>
+          <div class="visit-notes">${v.notes}</div>
+          ${v.outcome?`<div class="visit-outcome">✓ ${v.outcome}</div>`:''}
+        </div>
+      </div>`;
+    }).join(''):`<div class="empty"><div class="empty-icon">🗺️</div><div class="empty-title">لا توجد زيارات مسجلة</div></div>`}`);
+}
+
+function openAddVisitAdmin(){
+  const salesReps=DB.get('users').filter(u=>u.role==='sales');
+  const customers=DB.get('users').filter(u=>u.role==='customer');
+  openModal('تسجيل زيارة',`
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">المندوب *</label>
+        <select class="form-select" id="av_sales">
+          ${salesReps.map(s=>`<option value="${s.id}">${s.name}</option>`).join('')}
+        </select>
+      </div>
+      <div class="form-group"><label class="form-label">العميل *</label>
+        <select class="form-select" id="av_cust">
+          ${customers.map(c=>`<option value="${c.id}">${c.company||c.name}</option>`).join('')}
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">التاريخ *</label><input class="form-input" id="av_date" type="date" value="${today()}"></div>
+      <div class="form-group"><label class="form-label">نوع الزيارة</label>
+        <select class="form-select" id="av_type">
+          <option>ميداني</option><option>هاتفي</option><option>عبر الإنترنت</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group"><label class="form-label">ملاحظات الزيارة</label><textarea class="form-textarea" id="av_notes" placeholder="ما تم مناقشته..."></textarea></div>
+    <div class="form-group"><label class="form-label">نتيجة الزيارة</label><input class="form-input" id="av_outcome" placeholder="إيجابي / محايد / ..."></div>`,
+    `<button class="btn btn-outline" onclick="closeModal()">إلغاء</button>
+     <button class="btn btn-gold" onclick="saveVisit('admin')">حفظ الزيارة</button>`);
+}
+
+function saveVisit(mode){
+  const salesId=mode==='admin'?document.getElementById('av_sales').value:currentUser.id;
+  const custId=document.getElementById('av_cust').value;
+  const date=document.getElementById('av_date').value;
+  const type=document.getElementById('av_type').value;
+  const notes=document.getElementById('av_notes').value.trim();
+  const outcome=document.getElementById('av_outcome').value.trim();
+  DB.add('visits',{id:visId(),salesId,customerId:custId,date,type,notes,outcome});
+  closeModal();
+  if(mode==='admin') adminVisits();
+  else salesVisits();
+}
+
+function adminProducts(){
+  const products=DB.get('products');
+  setPage('المنتجات',`${products.length} منتج`,`
+    <div style="display:flex;justify-content:flex-end;margin-bottom:16px">
+      <button class="btn btn-gold" onclick="openAddProduct()">+ إضافة منتج</button>
+    </div>
+    <div class="card" style="padding:0"><div class="table-wrap"><table>
+      <thead><tr><th>المنتج</th><th>الفئة</th><th>الوحدة</th><th>السعر</th><th>المخزون</th><th>إجراءات</th></tr></thead>
+      <tbody>${products.map(p=>`
+        <tr>
+          <td style="font-weight:600">${p.name}</td>
+          <td><span class="badge badge-confirmed">${p.category}</span></td>
+          <td style="font-size:12px;color:rgba(255,255,255,.5)">${p.unit}</td>
+          <td style="color:var(--gold);font-weight:700">${fmt(p.price)} ج.م</td>
+          <td><span style="color:${p.stock>100?'var(--success)':'var(--warning)'}">${p.stock}</span></td>
+          <td><button class="btn btn-outline btn-sm" onclick="editProduct('${p.id}')">تعديل</button></td>
+        </tr>`).join('')}
+      </tbody>
+    </table></div></div>`);
+}
+
+function openAddProduct(){
+  openModal('إضافة منتج جديد',`
+    <div class="form-group"><label class="form-label">اسم المنتج *</label><input class="form-input" id="np_name" placeholder="اسم المنتج"></div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">الفئة</label><input class="form-input" id="np_cat" placeholder="رولات / أطباق ..."></div>
+      <div class="form-group"><label class="form-label">الوحدة</label><input class="form-input" id="np_unit" placeholder="رول / كجم ..."></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">السعر (ج.م) *</label><input class="form-input" id="np_price" type="number" placeholder="0"></div>
+      <div class="form-group"><label class="form-label">الكمية في المخزن</label><input class="form-input" id="np_stock" type="number" placeholder="0"></div>
+    </div>`,
+    `<button class="btn btn-outline" onclick="closeModal()">إلغاء</button>
+     <button class="btn btn-gold" onclick="saveProduct()">حفظ المنتج</button>`);
+}
+function saveProduct(){
+  const name=document.getElementById('np_name').value.trim();
+  const price=parseFloat(document.getElementById('np_price').value);
+  if(!name||!price){return;}
+  DB.add('products',{id:'p'+Date.now(),name,category:document.getElementById('np_cat').value.trim()||'عام',unit:document.getElementById('np_unit').value.trim()||'وحدة',price,stock:parseInt(document.getElementById('np_stock').value)||0});
+  closeModal();adminProducts();
+}
+function editProduct(id){
+  const p=DB.find('products',id);
+  openModal('تعديل المنتج',`
+    <div class="form-group"><label class="form-label">اسم المنتج</label><input class="form-input" id="ep_name" value="${p.name}"></div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">الفئة</label><input class="form-input" id="ep_cat" value="${p.category}"></div>
+      <div class="form-group"><label class="form-label">الوحدة</label><input class="form-input" id="ep_unit" value="${p.unit}"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">السعر (ج.م)</label><input class="form-input" id="ep_price" type="number" value="${p.price}"></div>
+      <div class="form-group"><label class="form-label">المخزون</label><input class="form-input" id="ep_stock" type="number" value="${p.stock}"></div>
+    </div>`,
+    `<button class="btn btn-danger btn-sm" onclick="deleteProduct('${id}')">حذف</button>
+     <button class="btn btn-outline" onclick="closeModal()">إلغاء</button>
+     <button class="btn btn-gold" onclick="updateProduct('${id}')">حفظ</button>`);
+}
+function updateProduct(id){
+  DB.update('products',id,{name:document.getElementById('ep_name').value,category:document.getElementById('ep_cat').value,unit:document.getElementById('ep_unit').value,price:parseFloat(document.getElementById('ep_price').value),stock:parseInt(document.getElementById('ep_stock').value)});
+  closeModal();adminProducts();
+}
+function deleteProduct(id){
+  if(confirm('تأكيد حذف المنتج؟')){DB.remove('products',id);closeModal();adminProducts();}
+}
+
+// ===== CUSTOMER VIEWS =====
+function custDash(){
+  const orders=DB.get('orders').filter(o=>o.customerId===currentUser.id);
+  const active=orders.filter(o=>!['delivered','cancelled'].includes(o.status));
+  const delivered=orders.filter(o=>o.status==='delivered');
+  const total=orders.reduce((s,o)=>s+o.total,0);
+  setPage('لوحة التحكم','مرحباً، '+(currentUser.company||currentUser.name),`
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-label">إجمالي طلباتي</div><div class="stat-value">${orders.length}</div></div>
+      <div class="stat-card"><div class="stat-label">طلبات قيد التنفيذ</div><div class="stat-value" style="color:var(--warning)">${active.length}</div></div>
+      <div class="stat-card"><div class="stat-label">طلبات مكتملة</div><div class="stat-value" style="color:var(--success)">${delivered.length}</div></div>
+      <div class="stat-card"><div class="stat-label">إجمالي مشترياتي</div><div class="stat-value gold">${fmt(total)}</div><div class="stat-trend" style="color:var(--gold)">ج.م</div></div>
+    </div>
+    <div style="display:flex;gap:12px;margin-bottom:24px">
+      <button class="btn btn-gold" onclick="navigate('custNewOrder')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        طلب جديد
+      </button>
+      <button class="btn btn-outline" onclick="navigate('custOrders')">متابعة طلباتي</button>
+    </div>
+    ${active.length?`<div class="card">
+      <div class="card-title">الطلبات الجارية</div>
+      ${active.slice().reverse().map(o=>orderTrackCard(o)).join('')}
+    </div>`:''}
+    ${orders.length===0?`<div class="empty"><div class="empty-icon">📦</div><div class="empty-title">لا توجد طلبات بعد</div><div class="empty-sub">ابدأ بطلبك الأول من زر "طلب جديد"</div></div>`:''}
+  `);
+}
+
+function orderTrackCard(o){
+  const steps=[
+    {key:'pending',label:'معلق'},
+    {key:'confirmed',label:'مؤكد'},
+    {key:'production',label:'تصنيع'},
+    {key:'shipped',label:'شحن'},
+    {key:'delivered',label:'استلام'},
+  ];
+  const idx=steps.findIndex(s=>s.key===o.status);
+  return `<div style="margin-bottom:24px;padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,.07)">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+      <div><code style="color:var(--gold);font-size:13px">${o.id}</code><div style="font-size:12px;color:rgba(255,255,255,.4)">${o.createdAt}</div></div>
+      <div style="text-align:left"><div style="color:var(--gold);font-weight:700;font-size:16px">${fmt(o.total)} ج.م</div>${statusBadge(o.status)}</div>
+    </div>
+    <div class="tracker">
+      ${steps.map((s,i)=>{
+        const done=i<idx;const active=i===idx;
+        const lineAfter=i<steps.length-1;
+        return `<div class="track-step">
+          <div class="track-circle ${done?'done':active?'active':''}">${done?'✓':i+1}</div>
+          <div class="track-label ${done?'done':active?'active':''}">${s.label}</div>
+        </div>${lineAfter?`<div class="track-line ${done?'done':''}"></div>`:''}`;
+      }).join('')}
+    </div>
+  </div>`;
+}
+
+// Cart state
+let cart={};
+function custNewOrder(){
+  const products=DB.get('products');
+  setPage('طلب جديد','اختر المنتجات وأضفها للطلب',renderOrderForm(products));
+}
+function renderOrderForm(products){
+  const cartItems=Object.values(cart);
+  const total=cartItems.reduce((s,it)=>s+it.qty*it.price,0);
+  return `
+    <div class="product-grid">
+      ${products.map(p=>{
+        const inCart=cart[p.id];
+        return `<div class="product-card ${inCart?'in-cart':''}" id="pc_${p.id}">
+          <div class="product-cat">${p.category}</div>
+          <div class="product-name">${p.name}</div>
+          <div class="product-unit">${p.unit}</div>
+          <div class="product-price">${fmt(p.price)} <span>ج.م / ${p.unit}</span></div>
+          ${inCart?`<div class="qty-control">
+            <button class="qty-btn" onclick="changeQty('${p.id}',-1)">−</button>
+            <div class="qty-val" id="qty_${p.id}">${inCart.qty}</div>
+            <button class="qty-btn" onclick="changeQty('${p.id}',1)">+</button>
+          </div>`:`<button class="btn btn-outline btn-sm" style="margin-top:12px;width:100%;justify-content:center" onclick="addToCart('${p.id}',${p.price},'${p.name}')">إضافة للطلب</button>`}
+        </div>`;
+      }).join('')}
+    </div>
+    ${cartItems.length?`
+    <div class="cart-summary">
+      <div style="font-size:14px;font-weight:700;color:var(--gold);margin-bottom:16px">ملخص الطلب (${cartItems.length} صنف)</div>
+      ${cartItems.map(it=>`
+        <div class="cart-row">
+          <div><div class="cart-item-name">${it.name}</div><div class="cart-item-sub">${it.qty} × ${fmt(it.price)} ج.م</div></div>
+          <div class="cart-item-total">${fmt(it.qty*it.price)} ج.م</div>
+        </div>`).join('')}
+      <div class="cart-total-row"><div class="cart-total-label">الإجمالي</div><div class="cart-total-val">${fmt(total)} ج.م</div></div>
+      <div style="margin-top:20px">
+        <label class="form-label" style="margin-bottom:8px;display:block">ملاحظات الطلب (اختياري)</label>
+        <textarea class="form-textarea" id="orderNotes" placeholder="أي تفاصيل إضافية..."></textarea>
+      </div>
+      <div style="display:flex;gap:12px;margin-top:20px">
+        <button class="btn btn-danger" onclick="cart={};custNewOrder()">إلغاء</button>
+        <button class="btn btn-gold" style="flex:1;justify-content:center" onclick="submitOrder()">تأكيد وإرسال الطلب</button>
+      </div>
+    </div>`:'<div class="empty" style="padding:40px 0"><div class="empty-icon">🛒</div><div class="empty-title">السلة فارغة</div><div class="empty-sub">اضغط "إضافة للطلب" على أي منتج</div></div>'}`;
+}
+function addToCart(id,price,name){
+  cart[id]={productId:id,price,name,qty:1};
+  custNewOrder();
+}
+function changeQty(id,delta){
+  if(!cart[id])return;
+  cart[id].qty=Math.max(1,cart[id].qty+delta);
+  custNewOrder();
+}
+function submitOrder(){
+  const items=Object.values(cart).map(it=>({productId:it.productId,qty:it.qty,price:it.price}));
+  if(!items.length)return;
+  const total=items.reduce((s,it)=>s+it.qty*it.price,0);
+  const notes=(document.getElementById('orderNotes')||{}).value||'';
+  const salesId=currentUser.salesId||null;
+  DB.add('orders',{id:orderId(),customerId:currentUser.id,items,total,status:'pending',createdAt:today(),updatedAt:today(),assignedTo:salesId,notes});
+  cart={};
+  openModal('تم إرسال الطلب ✓',`<div style="text-align:center;padding:20px 0">
+    <div style="font-size:48px;margin-bottom:16px">🎉</div>
+    <div style="font-size:16px;color:rgba(255,255,255,.8);line-height:1.7">تم استلام طلبك بنجاح<br>سيتم التواصل معك لتأكيد الطلب</div>
+    <div style="margin-top:20px;font-size:13px;color:rgba(255,255,255,.4)">الإجمالي: <strong style="color:var(--gold)">${fmt(total)} ج.م</strong></div>
+  </div>`,`<button class="btn btn-gold" onclick="closeModal();navigate('custOrders')">متابعة طلباتي</button>`);
+}
+
+function custOrders(){
+  const orders=DB.get('orders').filter(o=>o.customerId===currentUser.id).slice().reverse();
+  const filter=window._custOrderFilter||'all';
+  const filtered=filter==='all'?orders:orders.filter(o=>o.status===filter);
+  setPage('طلباتي',`${orders.length} طلب`,`
+    <div class="filter-bar">
+      ${['all','pending','confirmed','production','shipped','delivered','cancelled'].map(s=>`
+        <button class="filter-chip ${filter===s?'active':''}" onclick="window._custOrderFilter='${s}';custOrders()">
+          ${s==='all'?'الكل':statusMap[s]?.label||s}
+        </button>`).join('')}
+    </div>
+    ${filtered.length?filtered.map(o=>`
+      <div class="card" style="cursor:pointer" onclick="custOrderDetail('${o.id}')">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px">
+          <div><code style="color:var(--gold);font-size:13px;font-weight:700">${o.id}</code><div style="font-size:11px;color:rgba(255,255,255,.4);margin-top:2px">${o.createdAt}</div></div>
+          <div style="text-align:left">${statusBadge(o.status)}<div style="color:var(--gold);font-weight:800;font-size:18px;margin-top:6px">${fmt(o.total)} ج.م</div></div>
+        </div>
+        <div style="font-size:12px;color:rgba(255,255,255,.4)">${o.items.length} صنف · ${o.notes||'بدون ملاحظات'}</div>
+        ${!['delivered','cancelled'].includes(o.status)?`<div style="margin-top:16px">${orderTrackCard(o)}</div>`:''}
+      </div>`).join(''):`
+      <div class="empty"><div class="empty-icon">📦</div><div class="empty-title">لا توجد طلبات</div></div>`}`);
+}
+
+function custOrderDetail(id){
+  const o=DB.find('orders',id);
+  const products=DB.get('products');
+  openModal('تفاصيل الطلب: '+id,`
+    <div style="margin-bottom:16px">${statusBadge(o.status)}</div>
+    ${o.items.map(it=>{const p=products.find(x=>x.id===it.productId);return `
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+        <div><div style="font-size:13px;font-weight:600">${p?p.name:it.productId}</div><div style="font-size:11px;color:rgba(255,255,255,.4)">${it.qty} × ${fmt(it.price)} ج.م | ${p?p.unit:''}</div></div>
+        <div style="color:var(--gold);font-weight:700">${fmt(it.qty*it.price)} ج.م</div>
+      </div>`}).join('')}
+    <div style="display:flex;justify-content:space-between;padding-top:14px;margin-top:4px;border-top:2px solid rgba(201,168,76,.3)">
+      <span style="font-weight:700">الإجمالي</span>
+      <span style="font-size:22px;font-weight:800;color:var(--gold)">${fmt(o.total)} ج.م</span>
+    </div>
+    ${o.notes?`<div style="margin-top:16px;padding:12px;background:rgba(255,255,255,.03);border-radius:10px;font-size:13px;color:rgba(255,255,255,.6)">ملاحظات: ${o.notes}</div>`:''}
+    ${o.status==='delivered'?`<div style="margin-top:16px;padding:16px;background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.2);border-radius:12px;text-align:center;color:var(--success)">✓ تم الاستلام بتاريخ ${o.updatedAt}</div>`:''}`,
+    `<button class="btn btn-gold" onclick="closeModal()">موافق</button>`);
+}
+
+// ===== SALES VIEWS =====
+function salesDash(){
+  const myCustomers=DB.get('users').filter(u=>u.role==='customer'&&u.salesId===currentUser.id);
+  const allOrders=DB.get('orders');
+  const myOrders=allOrders.filter(o=>o.assignedTo===currentUser.id);
+  const myVisits=DB.get('visits').filter(v=>v.salesId===currentUser.id);
+  const pending=myOrders.filter(o=>o.status==='pending').length;
+  setPage('لوحة التحكم','مرحباً، '+currentUser.name,`
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-label">عملائي</div><div class="stat-value">${myCustomers.length}</div></div>
+      <div class="stat-card"><div class="stat-label">طلبات معلقة</div><div class="stat-value" style="color:var(--warning)">${pending}</div></div>
+      <div class="stat-card"><div class="stat-label">إجمالي طلباتي</div><div class="stat-value gold">${myOrders.length}</div></div>
+      <div class="stat-card"><div class="stat-label">زياراتي المسجلة</div><div class="stat-value">${myVisits.length}</div></div>
+    </div>
+    <div class="card">
+      <div class="card-title">عملائي</div>
+      ${myCustomers.length?myCustomers.map(c=>{
+        const cOrders=allOrders.filter(o=>o.customerId===c.id);
+        const lastOrder=cOrders.slice(-1)[0];
+        return `<div style="display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.06)">
+          <div style="width:40px;height:40px;border-radius:50%;background:rgba(201,168,76,.15);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--gold);flex-shrink:0">${(c.company||c.name)[0]}</div>
+          <div style="flex:1"><div style="font-weight:700">${c.company||c.name}</div><div style="font-size:12px;color:rgba(255,255,255,.4)">${c.address||''}</div></div>
+          <div style="text-align:left"><div style="font-size:12px;color:rgba(255,255,255,.4)">${cOrders.length} طلبات</div>${lastOrder?statusBadge(lastOrder.status):''}</div>
+        </div>`;
+      }).join(''):`<div class="empty" style="padding:30px 0"><div class="empty-title">لا يوجد عملاء معينين لك</div></div>`}
+    </div>`);
+}
+
+function salesCustomers(){
+  const myCustomers=DB.get('users').filter(u=>u.role==='customer'&&u.salesId===currentUser.id);
+  const orders=DB.get('orders');
+  setPage('عملائي',`${myCustomers.length} عميل`,`
+    ${myCustomers.length?myCustomers.map(c=>{
+      const cOrders=orders.filter(o=>o.customerId===c.id);
+      const total=cOrders.reduce((s,o)=>s+o.total,0);
+      return `<div class="card">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px">
+          <div style="width:48px;height:48px;border-radius:50%;background:rgba(201,168,76,.15);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:var(--gold)">${(c.company||c.name)[0]}</div>
+          <div><div style="font-size:16px;font-weight:700">${c.company||c.name}</div><div style="font-size:12px;color:rgba(255,255,255,.4)">${c.address||''}</div></div>
+        </div>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:16px">
+          <div><div style="font-size:11px;color:rgba(255,255,255,.4)">الهاتف</div><div style="font-size:13px;direction:ltr;text-align:right">${c.phone||'—'}</div></div>
+          <div><div style="font-size:11px;color:rgba(255,255,255,.4)">الطلبات</div><div style="font-size:13px;font-weight:700;color:var(--gold)">${cOrders.length}</div></div>
+          <div><div style="font-size:11px;color:rgba(255,255,255,.4)">إجمالي المشتريات</div><div style="font-size:13px;font-weight:700;color:var(--gold)">${fmt(total)} ج.م</div></div>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="openAddVisitForCustomer('${c.id}')">+ تسجيل زيارة</button>
+      </div>`;
+    }).join(''):`<div class="empty"><div class="empty-icon">👥</div><div class="empty-title">لا يوجد عملاء معينين لك</div><div class="empty-sub">تواصل مع المدير لتعيين العملاء</div></div>`}`);
+}
+
+function openAddVisitForCustomer(custId){
+  const customers=DB.get('users').filter(u=>u.role==='customer'&&u.salesId===currentUser.id);
+  openModal('تسجيل زيارة',`
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">العميل *</label>
+        <select class="form-select" id="av_cust">
+          ${customers.map(c=>`<option value="${c.id}" ${c.id===custId?'selected':''}>${c.company||c.name}</option>`).join('')}
+        </select>
+      </div>
+      <div class="form-group"><label class="form-label">التاريخ *</label><input class="form-input" id="av_date" type="date" value="${today()}"></div>
+    </div>
+    <div class="form-group"><label class="form-label">نوع الزيارة</label>
+      <select class="form-select" id="av_type"><option>ميداني</option><option>هاتفي</option><option>عبر الإنترنت</option></select>
+    </div>
+    <div class="form-group"><label class="form-label">ملاحظات</label><textarea class="form-textarea" id="av_notes" placeholder="ما تم مناقشته..."></textarea></div>
+    <div class="form-group"><label class="form-label">نتيجة الزيارة</label><input class="form-input" id="av_outcome" placeholder="إيجابي / محايد ..."></div>`,
+    `<button class="btn btn-outline" onclick="closeModal()">إلغاء</button>
+     <button class="btn btn-gold" onclick="saveVisit('sales')">حفظ</button>`);
+}
+
+function salesVisits(){
+  const visits=DB.get('visits').filter(v=>v.salesId===currentUser.id).slice().reverse();
+  const customers=DB.get('users').filter(u=>u.role==='customer'&&u.salesId===currentUser.id);
+  setPage('سجل زياراتي',`${visits.length} زيارة`,`
+    <div style="display:flex;justify-content:flex-end;margin-bottom:16px">
+      <button class="btn btn-gold" onclick="openAddVisitForCustomer('${customers[0]?.id||''}')">+ تسجيل زيارة</button>
+    </div>
+    ${visits.length?visits.map(v=>{
+      const d=v.date.split('-');
+      return `<div class="visit-card">
+        <div class="visit-date-block">
+          <div class="visit-date-day">${d[2]}</div>
+          <div class="visit-date-month">${['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][parseInt(d[1])-1]}</div>
+        </div>
+        <div class="visit-info">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px">
+            <div class="visit-customer">${userName(v.customerId)}</div>
+            <span class="badge badge-confirmed" style="font-size:10px">${v.type||'ميداني'}</span>
+          </div>
+          <div class="visit-notes">${v.notes}</div>
+          ${v.outcome?`<div class="visit-outcome">✓ ${v.outcome}</div>`:''}
+        </div>
+      </div>`;
+    }).join(''):`<div class="empty"><div class="empty-icon">🗺️</div><div class="empty-title">لا توجد زيارات مسجلة</div></div>`}`);
+}
+
+function salesOrders(){
+  const orders=DB.get('orders').filter(o=>o.assignedTo===currentUser.id).slice().reverse();
+  setPage('الطلبات',`${orders.length} طلب`,`
+    <div class="card" style="padding:0"><div class="table-wrap"><table>
+      <thead><tr><th>رقم الطلب</th><th>العميل</th><th>الإجمالي</th><th>الحالة</th><th>التاريخ</th></tr></thead>
+      <tbody>${orders.length?orders.map(o=>`
+        <tr>
+          <td><code style="color:var(--gold);font-size:12px">${o.id}</code></td>
+          <td style="font-weight:600">${userName(o.customerId)}</td>
+          <td style="color:var(--gold);font-weight:700">${fmt(o.total)} ج.م</td>
+          <td>${statusBadge(o.status)}</td>
+          <td style="color:rgba(255,255,255,.4);font-size:12px">${o.createdAt}</td>
+        </tr>`).join(''):`<tr><td colspan="5"><div class="empty"><div class="empty-icon">📦</div><div class="empty-title">لا توجد طلبات</div></div></td></tr>`}
+      </tbody>
+    </table></div></div>`);
+}
+
+// ===== INIT =====
+initData();
+</script>
+</body>
+</html>
